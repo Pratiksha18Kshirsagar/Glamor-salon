@@ -1,0 +1,130 @@
+/* ================= ADMIN PAGE ================= */
+
+.tab-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.tab-header h2 {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    color: var(--text-primary);
+}
+
+.tab-content {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Services badges in staff table */
+.service-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    max-width: 400px;
+}
+
+.service-badge {
+    display: inline-block;
+    background: rgba(124, 58, 237, 0.2);
+    color: var(--purple-light);
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* Action buttons in table */
+.action-btns {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* Status select */
+.status-select {
+    padding: 6px 10px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 12px;
+    font-family: var(--font-body);
+    cursor: pointer;
+}
+
+.status-select:focus {
+    outline: none;
+    border-color: var(--purple-primary);
+}
+
+/* Checkbox grid for service assignment */
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.checkbox-item:hover {
+    border-color: var(--purple-primary);
+    background: rgba(124, 58, 237, 0.15);
+}
+
+.checkbox-item input[type="checkbox"] {
+    accent-color: var(--purple-primary);
+    width: 16px;
+    height: 16px;
+}
+
+.checkbox-item.checked {
+    border-color: var(--purple-primary);
+    background: rgba(124, 58, 237, 0.2);
+    color: var(--text-primary);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .tab-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .checkbox-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-badges {
+        max-width: 200px;
+    }
+}

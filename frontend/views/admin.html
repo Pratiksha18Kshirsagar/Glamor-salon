@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - Glamour Salon</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style/common.css">
+    <link rel="stylesheet" href="../style/admin.css">
+</head>
+
+<body>
+    <div class="page-header">
+        <h1>Admin Dashboard</h1>
+        <p>Manage your salon services, staff, and appointments</p>
+    </div>
+
+    <div class="section">
+        <div class="tabs">
+            <button class="tab active" data-tab="services">💅 Services</button>
+            <button class="tab" data-tab="appointments">📅 Appointments</button>
+            <button class="tab" data-tab="staff">👥 Staff</button>
+            <button class="tab" data-tab="reviews">⭐ Reviews</button>
+        </div>
+
+        <!-- Services Tab -->
+        <div id="servicesTab" class="tab-content active">
+            <div class="tab-header">
+                <h2>Services</h2>
+                <button class="btn btn-primary" onclick="openAddService()">+ Add Service</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Duration</th>
+                            <th>Price</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="servicesTableBody">
+                        <tr>
+                            <td colspan="5" class="loading">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Appointments Tab -->
+        <div id="appointmentsTab" class="tab-content" style="display:none">
+            <div class="tab-header">
+                <h2>Appointments</h2>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Service</th>
+                            <th>Staff</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Payment</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentsTableBody">
+                        <tr>
+                            <td colspan="8" class="loading">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Staff Tab -->
+        <div id="staffTab" class="tab-content" style="display:none">
+            <div class="tab-header">
+                <h2>Staff Members</h2>
+                <button class="btn btn-primary" onclick="openAddStaff()">+ Add Staff</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Services</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="staffTableBody">
+                        <tr>
+                            <td colspan="5" class="loading">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Reviews Tab -->
+        <div id="reviewsTab" class="tab-content" style="display:none">
+            <div class="tab-header">
+                <h2>Customer Reviews</h2>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Service</th>
+                            <th>Rating</th>
+                            <th>Comment</th>
+                            <th>Response</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reviewsTableBody">
+                        <tr>
+                            <td colspan="6" class="loading">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Service Modal -->
+    <div class="modal-overlay" id="serviceModal">
+        <div class="modal">
+            <h2 id="serviceModalTitle">Add Service</h2>
+            <input type="hidden" id="editServiceId">
+            <div class="form-group">
+                <label>Service Name</label>
+                <input type="text" class="form-control" id="svcName" placeholder="e.g. Classic Haircut" required>
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <select class="form-control" id="svcCategory">
+                    <option value="Hair">Hair</option>
+                    <option value="Grooming">Grooming</option>
+                    <option value="Makeup">Makeup</option>
+                    <option value="Nails">Nails</option>
+                    <option value="Skin">Skin</option>
+                    <option value="Spa">Spa</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Duration (minutes)</label>
+                <input type="number" class="form-control" id="svcDuration" placeholder="45" required>
+            </div>
+            <div class="form-group">
+                <label>Price (₹)</label>
+                <input type="number" class="form-control" id="svcPrice" placeholder="500" required>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea class="form-control" id="svcDescription" placeholder="Service description"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Image URL</label>
+                <input type="text" class="form-control" id="svcImage" placeholder="https://...">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal('serviceModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="submitService()">Save Service</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Staff Modal -->
+    <div class="modal-overlay" id="staffModal">
+        <div class="modal">
+            <h2>Add Staff Member</h2>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" class="form-control" id="staffName" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" class="form-control" id="staffEmail" required>
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" class="form-control" id="staffPhone" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" class="form-control" id="staffPassword" required>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal('staffModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="submitStaff()">Add Staff</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assign Services Modal -->
+    <div class="modal-overlay" id="assignServiceModal">
+        <div class="modal">
+            <h2>Assign Services to Staff</h2>
+            <input type="hidden" id="assignStaffId">
+            <p id="assignStaffName" style="color:var(--text-secondary);margin-bottom:16px;font-size:14px"></p>
+            <div class="form-group">
+                <label>Select Services to Assign</label>
+                <div id="serviceCheckboxes" class="checkbox-grid"></div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal('assignServiceModal')">Cancel</button>
+                <button class="btn btn-success" onclick="submitAssignServices()">Assign Services</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Respond to Review Modal -->
+    <div class="modal-overlay" id="respondModal">
+        <div class="modal">
+            <h2>Respond to Review</h2>
+            <input type="hidden" id="respondReviewId">
+            <div id="respondReviewInfo" style="margin-bottom:16px"></div>
+            <div class="form-group">
+                <label>Your Response</label>
+                <textarea class="form-control" id="responseText"
+                    placeholder="Type your professional response..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal('respondModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="submitResponse()">Send Response</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../scripts/common.js"></script>
+    <script src="../scripts/admin.js"></script>
+</body>
+
+</html>

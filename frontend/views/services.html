@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Services - Glamour Salon</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover premium beauty and wellness services at Glamour Salon">
+    <link rel="stylesheet" href="../style/common.css">
+    <link rel="stylesheet" href="../style/service.css">
+</head>
+
+<body>
+    <!-- Navbar injected by common.js -->
+
+    <div class="page-header">
+        <h1>Our Services</h1>
+        <p>Discover our premium beauty and wellness treatments crafted just for you</p>
+    </div>
+
+    <div class="section">
+        <div class="filter-buttons" id="filterButtons">
+            <button class="filter-btn active" data-category="All">All</button>
+        </div>
+        <div class="services-grid" id="servicesGrid">
+            <div class="loading">
+                <div class="spinner"></div>Loading services...
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Reviews Section -->
+    <div class="section reviews-section">
+        <div class="section-header">
+            <h2>⭐ Customer Reviews</h2>
+            <p class="section-subtitle">What our clients are saying</p>
+        </div>
+        <div class="reviews-grid" id="reviewsGrid">
+            <div class="loading">
+                <div class="spinner"></div>Loading reviews...
+            </div>
+        </div>
+    </div>
+
+    <script src="../scripts/common.js"></script>
+    <script src="../scripts/service.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffb6c1, #fbc2eb, #a6c1ee);
+    background-size: 300% 300%;
+    animation: gradientMove 10s ease infinite;
+}
+
+/* Main Card */
+.container {
+    background: rgba(255, 255, 255, 0.97);
+    padding: 60px 70px;
+    width: 600px;   /* Broader width */
+    border-radius: 30px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Heading */
+.container h2 {
+    margin-bottom: 35px;
+    font-size: 32px;
+    font-weight: 700;
+    color: #ff4d8d;
+    letter-spacing: 1px;
+}
+
+/* Form Layout */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* more breathing space */
+    text-align: left;
+}
+
+/* Labels */
+label {
+    font-size: 15px;
+    font-weight: 500;
+    color: #555;
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid #eee;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+/* Input Focus */
+input:focus {
+    outline: none;
+    border-color: #ff4d8d;
+    box-shadow: 0 0 12px rgba(255, 77, 141, 0.4);
+}
+
+/* Button */
+button {
+    margin-top: 15px;
+    padding: 14px;
+    border-radius: 40px;
+    border: none;
+    background: linear-gradient(to right, #ff4d8d, #c471ed);
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Login Text */
+.login-text {
+    margin-top: 22px;
+    font-size: 15px;
+    text-align: center;
+}
+
+.login-text a {
+    color: #ff4d8d;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.login-text a:hover {
+    text-decoration: underline;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .container {
+        width: 90%;
+        padding: 40px;
+    }
+}
